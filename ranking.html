@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Полный рейтинг команд RSTV — RE:STRIKE.">
+    <title>Рейтинг команд — RSTV</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .ranking-stat-badge {
+            display: inline;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            font-size: inherit;
+            font-weight: 800;
+            line-height: inherit;
+            color: #ffffff;
+            background: transparent;
+        }
+
+        .ranking-stat-win,
+        .ranking-stat-loss {
+            color: #ffffff;
+            background: transparent;
+        }
+
+        .ranking-table tbody tr[data-team] {
+            cursor: pointer;
+        }
+
+        .ranking-table tbody tr[data-team]:hover {
+            background: #222222;
+        }
+
+        .ranking-table tbody tr[data-team]:focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: -2px;
+        }
+
+        .ranking-team-link {
+            color: inherit;
+        }
+
+        .ranking-empty,
+        .ranking-loading {
+            text-align: center;
+            padding: 35px 15px;
+            color: #999999;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+
+            <nav class="navigation">
+                <a href="index.html#news">Новости</a>
+                <a href="matches.html">Матчи</a>
+                <a href="ranking.html" class="active">Рейтинг</a>
+                <a href="index.html#tournaments">Турниры</a>
+            </nav>
+
+            <button class="menu-button" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="matches-page">
+
+        <section class="matches-hero">
+            <div class="container">
+                <span class="section-label">TEAM STANDINGS</span>
+                <h1>TEAM <span>RANKING</span></h1>
+                <p>Полный рейтинг команд RSTV по результатам матчей RE:STRIKE.</p>
+            </div>
+        </section>
+
+        <section class="all-matches-section">
+            <div class="container">
+
+                <div class="matches-heading">
+                    <div>
+                        <span class="section-label">CURRENT SEASON</span>
+                        <h2>RSTV Preliminary Season</h2>
+                    </div>
+                    <span class="matches-count" id="ranking-count">0 КОМАНД</span>
+                </div>
+
+                <div class="ranking-panel">
+
+                    <div class="ranking-top">
+                        <div>
+                            <span class="ranking-season-label">OFFICIAL DATA</span>
+                            <h3>Общий рейтинг команд</h3>
+                        </div>
+                        <span class="ranking-format">TEAM RANKING</span>
+                    </div>
+
+                    <div class="ranking-table-wrap">
+                        <table class="ranking-table">
+                            <thead>
+                                <tr>
+                                    <th class="rank-position">#</th>
+                                    <th>КОМАНДА</th>
+                                    <th>PTS</th>
+                                    <th>W</th>
+                                    <th>L</th>
+                                    <th>WIN RATE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ranking-list">
+                                <tr>
+                                    <td colspan="6" class="ranking-loading">
+                                        Загрузка рейтинга...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="ranking-bottom">
+                        <span>PTS — TEAM RATING POINTS</span>
+                        <span>WIN +50 / LOSS -20</span>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <a href="index.html" class="main-button">
+                        На главную <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+            <p>RE:STRIKE Competitive Statistics</p>
+            <span>© 2026 RSTV. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/ranking.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

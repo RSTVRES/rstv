@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RSTV — статистика команд, результаты матчей и турниры RE:STRIKE.">
+    <title>RSTV — RE:STRIKE Statistics</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+
+            <nav class="navigation">
+                <a href="#news">Новости</a>
+                <a href="matches.html">Матчи</a>
+                <a href="ranking.html">Рейтинг</a>
+                <a href="tournaments.html">Турниры</a>
+            </nav>
+
+            <button class="menu-button" type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero container">
+            <div class="hero-content">
+                <div class="hero-label">RE:STRIKE STATISTICS</div>
+
+                <h1>WELCOME TO <span>RSTV</span></h1>
+
+                <p>
+                    RSTV — независимый проект, посвящённый статистике RE:STRIKE.
+                    Следим за результатами команд, формируем рейтинги и проводим турниры.
+                </p>
+
+                <a href="ranking.html" class="main-button">
+                    Смотреть рейтинг <span>↗</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>RE:STRIKE COMPETITIVE STATISTICS</span>
+                <span>EST. 2026</span>
+            </div>
+        </section>
+
+        <!-- NEWS -->
+        <section class="section container" id="news">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">WHAT'S NEW</span>
+                    <h2>Последние новости</h2>
+                </div>
+                <span class="section-number">01 / NEWS</span>
+            </div>
+
+            <div class="news-carousel">
+                <div class="news-track" id="home-news-list">
+                    <div class="team-profile-empty">
+                        Загрузка новостей...
+                    </div>
+                </div>
+
+                <div class="news-controls">
+                    <div class="news-dots"></div>
+
+                    <div class="news-arrows">
+                        <button class="news-arrow news-prev"
+                                type="button"
+                                aria-label="Предыдущая новость">←</button>
+
+                        <button class="news-arrow news-next"
+                                type="button"
+                                aria-label="Следующая новость">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATCHES -->
+        <section class="section container" id="matches">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">RECENT RESULTS</span>
+                    <h2>Последние матчи</h2>
+                </div>
+                <span class="section-number">02 / MATCHES</span>
+            </div>
+
+            <div class="matches-list" id="home-matches-list">
+                <div class="team-profile-empty">Загрузка матчей...</div>
+            </div>
+
+            <div class="matches-page-link">
+                <a href="matches.html" class="main-button">
+                    Все матчи <span>↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- RANKING -->
+        <section class="section container" id="ranking">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">TEAM STANDINGS</span>
+                    <h2>Топ команд</h2>
+                </div>
+                <span class="section-number">03 / RANKING</span>
+            </div>
+
+            <div class="ranking-panel">
+
+                <div class="ranking-top">
+                    <div>
+                        <span class="ranking-season-label">CURRENT SEASON</span>
+                        <h3>RSTV Preliminary Season</h3>
+                    </div>
+                    <span class="ranking-format">TEAM RANKING</span>
+                </div>
+
+                <div class="ranking-table-wrap">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th class="rank-position">#</th>
+                                <th>КОМАНДА</th>
+                                <th>PTS</th>
+                                <th>W</th>
+                                <th>L</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="home-ranking-list">
+                            <tr>
+                                <td colspan="5" class="ranking-loading">
+                                    Загрузка рейтинга...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="ranking-bottom">
+                    <span>PTS — TEAM RATING POINTS</span>
+                    <button class="ranking-toggle" type="button" aria-expanded="false">
+                        Показать полный рейтинг <span>↓</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="matches-page-link">
+                <a href="ranking.html" class="main-button">
+                    Полный рейтинг <span>↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- TOURNAMENTS -->
+        <section class="section container" id="tournaments">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">COMPETITIONS</span>
+                    <h2>Турниры</h2>
+                </div>
+                <span class="section-number">04 / EVENTS</span>
+            </div>
+
+            <a href="tournaments.html" class="full-match-card tournament-card">
+
+                <div class="full-match-top">
+                    <span class="full-match-status upcoming">UPCOMING</span>
+                    <span class="full-match-date">RSTV</span>
+                </div>
+
+                <div class="tournament-card-main">
+                    <span class="section-label">FIRST OFFICIAL TOURNAMENT</span>
+                    <h2>
+                        FIRST
+                        <span>CHAMPIONS CUP</span>
+                    </h2>
+                    <p>Первый турнир RSTV.</p>
+                </div>
+
+                <div class="full-match-bottom">
+                    <span>FIRST CHAMPIONS CUP</span>
+                    <span>VIEW TOURNAMENT ↗</span>
+                </div>
+
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+            <p>RE:STRIKE Competitive Statistics</p>
+            <span>© 2026 RSTV. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        // Скрытый вход в админ-панель: 10 нажатий на логотип RSTV
+        document.addEventListener('DOMContentLoaded', () => {
+            const logo = document.querySelector('.header .logo');
+
+            if (!logo) return;
+
+            let clickCount = 0;
+
+            logo.addEventListener('click', event => {
+                event.preventDefault();
+
+                clickCount++;
+
+                if (clickCount >= 10) {
+                    window.location.href = 'admin.html';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

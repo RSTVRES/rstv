@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Турниры RSTV — участники, матчи и турнирные сетки.">
+    <title>Турнир — RSTV</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .tournament-detail-page {
+            min-height: 70vh;
+            padding-bottom: 80px;
+        }
+
+        .tournament-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 45px 35px;
+            background: rgba(22,22,22,.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .tournament-banner {
+            display: none;
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            margin-bottom: 28px;
+            border-radius: 5px;
+        }
+
+        .tournament-hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            right: -100px;
+            top: -130px;
+            border-radius: 50%;
+            background: rgba(245,208,0,.07);
+            filter: blur(55px);
+            pointer-events: none;
+        }
+
+        .tournament-status {
+            display: inline-block;
+            padding: 7px 12px;
+            color: var(--yellow);
+            background: rgba(245,208,0,.09);
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+        }
+
+        .tournament-status.live {
+            color: #50d890;
+            background: rgba(80,216,144,.1);
+        }
+
+        .tournament-status.completed {
+            color: #aaa;
+            background: rgba(170,170,170,.1);
+        }
+
+        .tournament-hero h1 {
+            position: relative;
+            z-index: 1;
+            margin-top: 25px;
+            font-size: clamp(36px,7vw,72px);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -3px;
+            overflow-wrap: anywhere;
+        }
+
+        .tournament-hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            margin-top: 20px;
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .tournament-section {
+            margin-top: 55px;
+        }
+
+        .tournament-section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .tournament-section-heading h2 {
+            margin-top: 8px;
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .tournament-section-heading > span {
+            color: var(--gray);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tournament-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 12px;
+        }
+
+        .tournament-info-card {
+            min-width: 0;
+            padding: 22px;
+            background: rgba(22,22,22,.9);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .tournament-info-card span {
+            display: block;
+            color: var(--gray);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .tournament-info-card strong {
+            display: block;
+            margin-top: 10px;
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .tournament-empty {
+            padding: 35px 22px;
+            background: rgba(17,17,17,.9);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .tournament-empty strong {
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .tournament-empty p {
+            margin-top: 8px;
+            color: var(--gray);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* TEAMS */
+
+        .tournament-teams-list {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 10px;
+        }
+
+        .tournament-team {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            padding: 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .tournament-team-logo {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #222;
+            border-radius: 5px;
+            color: var(--gray);
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .tournament-team-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tournament-team-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .tournament-team-name {
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .tournament-team-tag {
+            margin-top: 5px;
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .tournament-team-pts {
+            flex-shrink: 0;
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        /* BRACKET */
+
+        .bracket-scroll {
+            overflow-x: auto;
+            padding: 5px 2px 18px;
+            scrollbar-width: thin;
+            scrollbar-color: #444 #171717;
+        }
+
+        .bracket {
+            display: flex;
+            align-items: stretch;
+            gap: 28px;
+            min-width: max-content;
+        }
+
+        .bracket-round {
+            width: 230px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bracket-round-title {
+            margin-bottom: 20px;
+            color: var(--yellow);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .bracket-round-matches {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-around;
+            gap: 18px;
+        }
+
+        .bracket-match {
+            overflow: hidden;
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+        }
+
+        .bracket-match-number {
+            padding: 7px 10px;
+            color: var(--gray);
+            background: #1b1b1b;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .bracket-match-team {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 39px;
+            padding: 8px 10px;
+            color: #aaa;
+            font-size: 11px;
+            border-top: 1px solid #252525;
+        }
+
+        .bracket-match-team.winner {
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        .bracket-match-team.winner .bracket-team-name {
+            color: var(--yellow);
+        }
+
+        .bracket-team-name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .bracket-score {
+            flex-shrink: 0;
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        .bracket-match-status {
+            padding: 6px 10px;
+            color: var(--gray);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-top: 1px solid #252525;
+        }
+
+        .bracket-match-status.completed {
+            color: #50d890;
+        }
+
+        .tournament-back {
+            display: inline-flex;
+            margin-top: 40px;
+        }
+
+        @media(max-width:700px) {
+            .tournament-hero {
+                padding: 30px 20px;
+            }
+
+            .tournament-hero h1 {
+                font-size: clamp(34px,10vw,52px);
+                letter-spacing: -2px;
+            }
+
+            .tournament-hero p {
+                font-size: 12px;
+            }
+
+            .tournament-section {
+                margin-top: 40px;
+            }
+
+            .tournament-section-heading h2 {
+                font-size: 21px;
+            }
+
+            .tournament-info-grid {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .tournament-info-card {
+                padding: 18px;
+            }
+
+            .tournament-teams-list {
+                grid-template-columns: 1fr;
+            }
+
+            .tournament-empty {
+                padding: 25px 17px;
+            }
+
+            .tournament-back,
+            .tournament-back .main-button {
+                width: 100%;
+            }
+
+            .bracket-round {
+                width: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">RS<span>TV</span></a>
+
+        <nav class="navigation">
+            <a href="index.html#news">Новости</a>
+            <a href="matches.html">Матчи</a>
+            <a href="ranking.html">Рейтинг</a>
+            <a href="tournaments.html" class="active">Турниры</a>
+        </nav>
+
+        <button class="menu-button" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<main class="tournament-detail-page">
+    <div class="container">
+
+        <section class="tournament-hero">
+            <img id="tournament-banner" class="tournament-banner" alt="Баннер турнира">
+
+            <span class="tournament-status" id="tournament-status">
+                ЗАГРУЗКА
+            </span>
+
+            <h1 id="tournament-title">Загрузка турнира...</h1>
+
+            <p id="tournament-description">
+                Получаем информацию о турнире.
+            </p>
+        </section>
+
+        <section class="tournament-section">
+            <div class="tournament-section-heading">
+                <div>
+                    <span class="section-label">TOURNAMENT DETAILS</span>
+                    <h2>ИНФОРМАЦИЯ</h2>
+                </div>
+            </div>
+
+            <div class="tournament-info-grid">
+                <div class="tournament-info-card">
+                    <span>СТАТУС</span>
+                    <strong id="tournament-info-status">—</strong>
+                </div>
+
+                <div class="tournament-info-card">
+                    <span>ДАТА ПРОВЕДЕНИЯ</span>
+                    <strong id="tournament-date">—</strong>
+                </div>
+
+                <div class="tournament-info-card">
+                    <span>ФОРМАТ</span>
+                    <strong id="tournament-format">—</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="tournament-section">
+            <div class="tournament-section-heading">
+                <div>
+                    <span class="section-label">REGISTERED TEAMS</span>
+                    <h2>КОМАНДЫ</h2>
+                </div>
+
+                <span id="tournament-teams-count">0 КОМАНД</span>
+            </div>
+
+            <div class="tournament-empty" id="tournament-teams">
+                <strong>ЗАГРУЗКА КОМАНД...</strong>
+                <p>Получаем список участников турнира.</p>
+            </div>
+        </section>
+
+        <section class="tournament-section">
+            <div class="tournament-section-heading">
+                <div>
+                    <span class="section-label">TOURNAMENT BRACKET</span>
+                    <h2>ТУРНИРНАЯ СЕТКА</h2>
+                </div>
+
+                <span id="tournament-bracket-format">—</span>
+            </div>
+
+            <div id="tournament-bracket">
+                <div class="tournament-empty">
+                    <strong>ЗАГРУЗКА СЕТКИ...</strong>
+                    <p>Получаем матчи турнира.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tournament-section">
+            <div class="tournament-section-heading">
+                <div>
+                    <span class="section-label">MATCH CENTER</span>
+                    <h2>МАТЧИ И РЕЗУЛЬТАТЫ</h2>
+                </div>
+
+                <span id="tournament-matches-count">0 МАТЧЕЙ</span>
+            </div>
+
+            <div id="tournament-matches">
+                <div class="tournament-empty">
+                    <strong>ЗАГРУЗКА МАТЧЕЙ...</strong>
+                    <p>Получаем результаты турнира.</p>
+                </div>
+            </div>
+        </section>
+
+        <a href="tournaments.html" class="main-button tournament-back">
+            <span>←</span>
+            КО ВСЕМ ТУРНИРАМ
+        </a>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo">RS<span>TV</span></a>
+        <p>RE:STRIKE Competitive Statistics</p>
+        <span>© 2026 RSTV. All rights reserved.</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/tournament.js"></script>
+
+</body>
+</html>

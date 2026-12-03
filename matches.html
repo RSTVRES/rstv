@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Матчи и результаты RSTV — статистика RE:STRIKE.">
+    <title>Матчи — RSTV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+
+            <nav class="navigation">
+                <a href="index.html#news">Новости</a>
+                <a href="matches.html" class="active">Матчи</a>
+                <a href="ranking.html">Рейтинг</a>
+                <a href="index.html#tournaments">Турниры</a>
+            </nav>
+
+            <button class="menu-button" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="matches-page">
+
+        <section class="matches-hero">
+            <div class="container">
+                <span class="section-label">RSTV STATISTICS</span>
+                <h1>MATCHES</h1>
+                <p>Результаты, расписание и история матчей RSTV.</p>
+            </div>
+        </section>
+
+        <section class="all-matches-section">
+            <div class="container">
+
+                <div class="matches-heading">
+                    <div>
+                        <span class="section-label">MATCH CENTER</span>
+                        <h2>ВСЕ МАТЧИ</h2>
+                    </div>
+
+                    <span class="matches-count" id="matches-count">
+                        ЗАГРУЗКА...
+                    </span>
+                </div>
+
+                <div class="matches-filters">
+
+                    <input
+                        type="text"
+                        id="team-search"
+                        placeholder="Поиск команды..."
+                        autocomplete="off"
+                    >
+
+                    <select id="match-status">
+                        <option value="all">Все матчи</option>
+                        <option value="completed">Завершённые</option>
+                        <option value="upcoming">Предстоящие</option>
+                    </select>
+
+                    <select id="match-tournament">
+                        <option value="all">Все турниры</option>
+                    </select>
+
+                </div>
+
+                <div class="all-matches-list" id="all-matches-list">
+                    <div class="matches-empty">
+                        <span>ЗАГРУЗКА МАТЧЕЙ</span>
+                        <p>Получаем данные из базы RSTV...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+            <p>RE:STRIKE Competitive Statistics</p>
+            <span>© 2026 RSTV. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/matches.js"></script>
+
+</body>
+</html>

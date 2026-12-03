@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Турниры RSTV — список турниров и результаты.">
+    <title>Турниры — RSTV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+
+            <nav class="navigation">
+                <a href="index.html#news">Новости</a>
+                <a href="matches.html">Матчи</a>
+                <a href="ranking.html">Рейтинг</a>
+                <a href="tournaments.html" class="active">Турниры</a>
+            </nav>
+
+            <button class="menu-button" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="tournaments-page">
+
+        <section class="matches-hero">
+            <div class="container">
+                <span class="section-label">RSTV COMPETITIONS</span>
+                <h1>TOURNAMENTS</h1>
+                <p>Турниры и официальные соревнования RSTV.</p>
+            </div>
+        </section>
+
+        <section class="all-matches-section">
+            <div class="container">
+
+                <div class="matches-heading">
+                    <div>
+                        <span class="section-label">OFFICIAL EVENTS</span>
+                        <h2>ТУРНИРЫ RSTV</h2>
+                    </div>
+
+                    <span class="matches-count" id="tournaments-count">
+                        0 ТУРНИРОВ
+                    </span>
+                </div>
+
+                <div id="tournaments-list">
+                    <div class="empty-state">
+                        Загрузка турниров...
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+            <p>RE:STRIKE Competitive Statistics</p>
+            <span>© 2026 RSTV. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/tournaments.js"></script>
+
+</body>
+</html>

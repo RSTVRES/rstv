@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Подробная информация о матче RSTV.">
+    <title>Матч | RSTV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+
+            <nav class="navigation">
+                <a href="index.html#news">Новости</a>
+                <a href="matches.html" class="active">Матчи</a>
+                <a href="ranking.html">Рейтинг</a>
+                <a href="tournaments.html">Турниры</a>
+            </nav>
+
+            <button class="menu-button" type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="match-detail-page">
+            <div class="container">
+
+                <!-- BREADCRUMB -->
+                <div class="match-detail-breadcrumb">
+                    <a href="index.html">Главная</a>
+                    <span>/</span>
+                    <a href="matches.html">Матчи</a>
+                    <span>/</span>
+                    <span>Подробности матча</span>
+                </div>
+
+                <!-- HEADING -->
+                <div class="match-detail-heading">
+                    <span class="section-label">RSTV MATCH CENTER</span>
+                    <h1>ПОДРОБНОСТИ МАТЧА</h1>
+                </div>
+
+                <!-- MATCH SCORE -->
+                <section class="match-detail-card">
+
+                    <div class="match-detail-top">
+                        <span class="match-detail-status upcoming" id="match-status-label">
+                            ЗАГРУЗКА
+                        </span>
+                        <span class="match-detail-date" id="match-date">—</span>
+                    </div>
+
+                    <div class="match-detail-teams">
+
+                        <div class="match-detail-team">
+                            <div class="match-detail-logo" id="match-logo-one">—</div>
+                            <h2 id="match-team-one">Загрузка...</h2>
+                            <span class="match-detail-team-label">КОМАНДА 1</span>
+                        </div>
+
+                        <div class="match-detail-result">
+                            <div class="match-detail-score">
+                                <strong id="match-score-one">—</strong>
+                                <span id="match-score-separator">VS</span>
+                                <strong id="match-score-two">—</strong>
+                            </div>
+                            <span class="match-detail-result-label" id="match-result-label">
+                                ЗАГРУЗКА МАТЧА
+                            </span>
+                        </div>
+
+                        <div class="match-detail-team">
+                            <div class="match-detail-logo" id="match-logo-two">—</div>
+                            <h2 id="match-team-two">Загрузка...</h2>
+                            <span class="match-detail-team-label">КОМАНДА 2</span>
+                        </div>
+
+                    </div>
+
+                    <div class="match-detail-bottom">
+                        <span>ТУРНИР</span>
+                        <strong id="match-tournament">—</strong>
+                    </div>
+
+                </section>
+
+                <!-- MATCH INFORMATION -->
+                <section class="match-info-section">
+
+                    <div class="match-section-heading">
+                        <span class="section-label">MATCH INFORMATION</span>
+                        <h2>ИНФОРМАЦИЯ О МАТЧЕ</h2>
+                    </div>
+
+                    <div class="match-info-grid">
+
+                        <div class="match-info-item">
+                            <span>СТАТУС</span>
+                            <strong id="match-info-status">Загрузка...</strong>
+                        </div>
+
+                        <div class="match-info-item">
+                            <span>ДАТА</span>
+                            <strong id="match-info-date">—</strong>
+                        </div>
+
+                        <div class="match-info-item">
+                            <span>ТУРНИР</span>
+                            <strong id="match-info-tournament">—</strong>
+                        </div>
+
+                        <div class="match-info-item">
+                            <span>ПОБЕДИТЕЛЬ</span>
+                            <strong class="match-winner" id="match-winner">—</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PLAYER STATISTICS -->
+                <section class="match-statistics-section" id="match-statistics-content">
+
+                    <div class="match-section-heading">
+                        <span class="section-label">MATCH STATISTICS</span>
+                        <h2>СТАТИСТИКА ИГРОКОВ</h2>
+                    </div>
+
+                    <p class="match-statistics-note">
+                        Статистика игроков будет опубликована после получения и проверки результатов матча.
+                    </p>
+
+                </section>
+
+                <!-- BACK BUTTON -->
+                <div class="match-back">
+                    <a href="matches.html" class="main-button">
+                        Вернуться ко всем матчам <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">RS<span>TV</span></a>
+            <p>RSTV — независимый проект RE:STRIKE.</p>
+            <span>© 2026 RSTV. Все права защищены.</span>
+        </div>
+    </footer>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/match.js"></script>
+
+</body>
+</html>
