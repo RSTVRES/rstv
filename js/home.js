@@ -6,9 +6,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const matchesList = document.querySelector('#home-matches-list');
     const newsList = document.querySelector('#home-news-list');
     const rankingToggle = document.querySelector('.ranking-toggle');
+    const homeTournament = document.querySelector('#home-tournament');
 
     if (!db) {
         console.error('RSTV: Supabase не подключён.');
+
+        if (homeTournament) {
+            homeTournament.textContent = 'Не удалось подключиться к базе данных.';
+        }
+
         return;
     }
 
@@ -22,6 +28,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function showTableMessage(element, message, colspan) {
+        if (!element) return;
+
         element.innerHTML = '';
 
         const row = document.createElement('tr');
@@ -370,6 +378,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
+        if (!rankingList) return;
+
         rankingList.innerHTML = '';
 
         if (!teams || teams.length === 0) {
@@ -591,6 +601,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // =====================================
 
     async function loadRecentMatches() {
+        if (!matchesList) return;
+
         const { data: matches, error } = await db
             .from('rstv_matches')
             .select(`
@@ -678,12 +690,189 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // =====================================
+    // HOME TOURNAMENT
+    // =====================================
+
+    function formatTournamentDate(dateValue) {
+        if (!dateValue) return 'RSTV';
+
+        const date = new Date(`${dateValue}T00:00:00`);
+
+        if (Number.isNaN(date.getTime())) return 'RSTV';
+
+        return date.toLocaleDateString('ru-RU', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+
+    function createHomeTournamentCard(tournament) {
+        const statusLabels = {
+            upcoming: 'UPCOMING',
+            live: 'LIVE',
+            completed: 'COMPLETED'
+        };
+
+        const statusClasses = {
+            upcoming: 'upcoming',
+            live: 'live',
+            completed: 'completed'
+        };
+
+        const status = tournament.status || 'upcoming';
+
+        const card = document.createElement('a');
+        card.href = `tournament.html?id=${encodeURIComponent(tournament.id)}`;
+        card.className = 'full-match-card tournament-card';
+
+        // BANNER
+        if (tournament.banner_url) {
+            try {
+                const bannerUrl = new URL(tournament.banner_url);
+
+                if (['http:', 'https:'].includes(bannerUrl.protocol)) {
+                    const banner = document.createElement('div');
+                    banner.className = 'tournament-list-banner';
+                    banner.style.backgroundImage = `url("${bannerUrl.href}")`;
+
+                    card.appendChild(banner);
+                }
+            } catch (error) {
+                console.warn('Некорректная ссылка на баннер турнира:', error);
+            }
+        }
+
+        // TOP
+        const top = document.createElement('div');
+        top.className = 'full-match-top';
+
+        const statusElement = document.createElement('span');
+        statusElement.className =
+            `full-match-status ${statusClasses[status] || 'upcoming'}`;
+        statusElement.textContent = statusLabels[status] || 'UPCOMING';
+
+        const date = document.createElement('span');
+        date.className = 'full-match-date';
+        date.textContent = formatTournamentDate(tournament.start_date);
+
+        top.append(statusElement, date);
+
+        // MAIN
+        const main = document.createElement('div');
+        main.className = 'tournament-card-main';
+
+        const label = document.createElement('span');
+        label.className = 'section-label';
+        label.textContent = 'RSTV OFFICIAL TOURNAMENT';
+
+        const name = document.createElement('h2');
+        name.textContent = tournament.name || 'Турнир RSTV';
+
+        const description = document.createElement('p');
+        description.textContent =
+            tournament.description || 'Официальный турнир RSTV.';
+
+        const info = document.createElement('div');
+        info.className = 'tournament-list-info';
+
+        const participantCount = tournament.participant_count || 0;
+        const teamLimit = tournament.team_limit || 0;
+
+        const participants = document.createElement('span');
+        participants.textContent = `${participantCount} / ${teamLimit} КОМАНД`;
+
+        const bracket = document.createElement('span');
+        bracket.textContent = `${teamLimit} TEAM BRACKET`;
+
+        info.append(participants, bracket);
+        main.append(label, name, description, info);
+
+        // BOTTOM
+        const bottom = document.createElement('div');
+        bottom.className = 'full-match-bottom';
+
+        const bottomName = document.createElement('span');
+        bottomName.textContent = tournament.name || 'RSTV';
+
+        const linkLabel = document.createElement('span');
+        linkLabel.textContent = 'VIEW TOURNAMENT ↗';
+
+        bottom.append(bottomName, linkLabel);
+
+        card.append(top, main, bottom);
+
+        return card;
+    }
+
+    async function loadHomeTournament() {
+        if (!homeTournament) return;
+
+        homeTournament.innerHTML = `
+            <div class="team-profile-empty">
+                Загрузка турнира...
+            </div>
+        `;
+
+        try {
+            const { data: tournaments, error } = await db
+                .from('rstv_tournaments')
+                .select(`
+                    id,
+                    name,
+                    description,
+                    banner_url,
+                    team_limit,
+                    status,
+                    start_date,
+                    created_at,
+                    rstv_tournament_teams (
+                        id
+                    )
+                `)
+                .order('created_at', { ascending: false })
+                .limit(1);
+
+            if (error) {
+                console.error('Ошибка загрузки турнира на главной:', error);
+
+                homeTournament.textContent =
+                    'Не удалось загрузить турнир. Попробуйте обновить страницу.';
+
+                return;
+            }
+
+            if (!tournaments || tournaments.length === 0) {
+                homeTournament.textContent = 'Пока нет созданных турниров.';
+                return;
+            }
+
+            const tournament = tournaments[0];
+
+            tournament.participant_count =
+                tournament.rstv_tournament_teams?.length || 0;
+
+            homeTournament.innerHTML = '';
+            homeTournament.appendChild(
+                createHomeTournamentCard(tournament)
+            );
+
+        } catch (error) {
+            console.error('Ошибка при загрузке турнира:', error);
+
+            homeTournament.textContent =
+                'Не удалось загрузить турнир. Попробуйте обновить страницу.';
+        }
+    }
+
+    // =====================================
     // START
     // =====================================
 
     await Promise.all([
         loadHomeNews(),
         loadHomeRanking(),
-        loadRecentMatches()
+        loadRecentMatches(),
+        loadHomeTournament()
     ]);
 });
