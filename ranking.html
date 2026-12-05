@@ -27,6 +27,95 @@
             background: transparent;
         }
 
+        .ranking-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .ranking-table {
+            width: 100%;
+            min-width: 0;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .ranking-table th:nth-child(1),
+        .ranking-table td:nth-child(1) {
+            width: 8%;
+        }
+
+        .ranking-table th:nth-child(2),
+        .ranking-table td:nth-child(2) {
+            width: 38%;
+        }
+
+        .ranking-table th:nth-child(3),
+        .ranking-table td:nth-child(3) {
+            width: 13%;
+        }
+
+        .ranking-table th:nth-child(4),
+        .ranking-table td:nth-child(4),
+        .ranking-table th:nth-child(5),
+        .ranking-table td:nth-child(5) {
+            width: 9%;
+        }
+
+        .ranking-table th:nth-child(6),
+        .ranking-table td:nth-child(6) {
+            width: 23%;
+        }
+
+        .ranking-table td.rank-team {
+            overflow: hidden;
+        }
+
+        .ranking-team-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .ranking-team-avatar {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 38px;
+            width: 38px !important;
+            min-width: 38px !important;
+            height: 38px !important;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #292929;
+        }
+
+        .ranking-team-avatar-image {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+        }
+
+        .ranking-team-link {
+            display: block;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            color: inherit;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ranking-table .rank-win-rate {
+            display: table-cell !important;
+            visibility: visible !important;
+            color: #ffffff;
+            text-align: center;
+            white-space: nowrap;
+        }
+
         .ranking-table tbody tr[data-team] {
             cursor: pointer;
         }
@@ -40,15 +129,50 @@
             outline-offset: -2px;
         }
 
-        .ranking-team-link {
-            color: inherit;
-        }
-
         .ranking-empty,
         .ranking-loading {
             text-align: center;
             padding: 35px 15px;
             color: #999999;
+        }
+
+        @media (max-width: 600px) {
+            .ranking-table th {
+                padding: 12px 5px;
+                font-size: 10px;
+            }
+
+            .ranking-table td {
+                padding: 13px 5px;
+                font-size: 12px;
+            }
+
+            .ranking-table th:nth-child(2),
+            .ranking-table td:nth-child(2) {
+                width: 36%;
+            }
+
+            .ranking-table th:nth-child(6),
+            .ranking-table td:nth-child(6) {
+                width: 25%;
+            }
+
+            .ranking-team-info {
+                gap: 7px;
+            }
+
+            .ranking-team-avatar {
+                flex-basis: 30px;
+                width: 30px !important;
+                min-width: 30px !important;
+                height: 30px !important;
+            }
+
+            .ranking-table .rank-win-rate {
+                font-size: 10px;
+                padding-left: 2px;
+                padding-right: 2px;
+            }
         }
     </style>
 </head>

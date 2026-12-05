@@ -18,8 +18,83 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         cell.textContent = content;
-
         return cell;
+    }
+
+    // Ячейка команды с аватаркой
+    function createTeamCell(team) {
+        const nameCell = document.createElement('td');
+        nameCell.className = 'rank-team';
+
+        const teamInfo = document.createElement('div');
+        teamInfo.className = 'ranking-team-info';
+
+        teamInfo.style.display = 'flex';
+        teamInfo.style.alignItems = 'center';
+        teamInfo.style.gap = '10px';
+        teamInfo.style.minWidth = '0';
+        teamInfo.style.width = '100%';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'ranking-team-avatar';
+
+        avatar.style.width = '38px';
+        avatar.style.height = '38px';
+        avatar.style.minWidth = '38px';
+        avatar.style.flexShrink = '0';
+        avatar.style.borderRadius = '8px';
+        avatar.style.overflow = 'hidden';
+        avatar.style.background = '#292929';
+        avatar.style.display = 'flex';
+        avatar.style.alignItems = 'center';
+        avatar.style.justifyContent = 'center';
+        avatar.style.color = '#f5d000';
+        avatar.style.fontWeight = '800';
+        avatar.style.fontSize = '16px';
+
+        avatar.textContent = (team.name || '?').charAt(0).toUpperCase();
+
+        if (team.avatar_url) {
+            const img = document.createElement('img');
+
+            img.className = 'ranking-team-avatar-image';
+            img.src = team.avatar_url;
+            img.alt = team.name || 'Аватар команды';
+            img.loading = 'lazy';
+
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+            img.style.display = 'block';
+
+            img.onerror = () => {
+                img.remove();
+                avatar.textContent = (team.name || '?').charAt(0).toUpperCase();
+            };
+
+            avatar.textContent = '';
+            avatar.appendChild(img);
+        }
+
+        const teamLink = document.createElement('a');
+
+        teamLink.className = 'ranking-team-link';
+        teamLink.href = `team.html?team=${encodeURIComponent(team.name)}`;
+        teamLink.textContent = team.name;
+
+        teamLink.style.display = 'block';
+        teamLink.style.minWidth = '0';
+        teamLink.style.flex = '1';
+        teamLink.style.overflow = 'hidden';
+        teamLink.style.textOverflow = 'ellipsis';
+        teamLink.style.whiteSpace = 'nowrap';
+
+        teamInfo.appendChild(avatar);
+        teamInfo.appendChild(teamLink);
+
+        nameCell.appendChild(teamInfo);
+
+        return nameCell;
     }
 
     function createTeamRow(team, index) {
@@ -28,10 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         row.dataset.team = team.name;
         row.tabIndex = 0;
         row.setAttribute('role', 'link');
-        row.setAttribute(
-            'aria-label',
-            `Профиль команды ${team.name}`
-        );
+        row.setAttribute('aria-label', `Профиль команды ${team.name}`);
 
         if (index === 0) row.classList.add('ranking-first');
         if (index === 1) row.classList.add('ranking-second');
@@ -39,25 +111,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const position = String(index + 1).padStart(2, '0');
 
-        row.appendChild(
-            createCell(position, 'rank-position')
-        );
+        row.appendChild(createCell(position, 'rank-position'));
 
-        const nameCell = document.createElement('td');
-        nameCell.className = 'rank-team';
+        // Команда и аватарка
+        row.appendChild(createTeamCell(team));
 
-        const teamLink = document.createElement('a');
-        teamLink.className = 'ranking-team-link';
-        teamLink.href = `team.html?team=${encodeURIComponent(team.name)}`;
-        teamLink.textContent = team.name;
+        // Очки
+        row.appendChild(createCell(String(team.pts), 'rank-points'));
 
-        nameCell.appendChild(teamLink);
-        row.appendChild(nameCell);
-
-        row.appendChild(
-            createCell(String(team.pts), 'rank-points')
-        );
-
+        // Победы и поражения
         const wins = Number(team.wins) || 0;
         const losses = Number(team.losses) || 0;
         const totalMatches = wins + losses;
@@ -80,16 +142,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         lossCell.appendChild(lossBadge);
         row.appendChild(lossCell);
 
+        // WIN RATE
         let winRate = '—';
 
         if (totalMatches > 0) {
             winRate = `${((wins / totalMatches) * 100).toFixed(1)}%`;
         }
 
-        row.appendChild(
-            createCell(winRate)
-        );
+        row.appendChild(createCell(winRate, 'rank-win-rate'));
 
+        // Открытие профиля команды
         const openTeam = () => {
             window.location.href =
                 `team.html?team=${encodeURIComponent(team.name)}`;
@@ -144,7 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             errorRow.appendChild(errorCell);
             rankingList.appendChild(errorRow);
 
-            rankingCount.textContent = 'ОШИБКА';
+            if (rankingCount) rankingCount.textContent = 'ОШИБКА';
 
             return;
         }
@@ -162,18 +224,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             emptyRow.appendChild(emptyCell);
             rankingList.appendChild(emptyRow);
 
-            rankingCount.textContent = '0 КОМАНД';
+            if (rankingCount) rankingCount.textContent = '0 КОМАНД';
 
             return;
         }
 
         teams.forEach((team, index) => {
-            rankingList.appendChild(
-                createTeamRow(team, index)
-            );
+            rankingList.appendChild(createTeamRow(team, index));
         });
 
-        rankingCount.textContent = `${teams.length} КОМАНД`;
+        if (rankingCount) {
+            rankingCount.textContent = `${teams.length} КОМАНД`;
+        }
     }
 
     await loadRanking();
