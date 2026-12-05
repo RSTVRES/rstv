@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', async () => {
     const db = window.rstvSupabase;
 
@@ -367,7 +366,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function loadHomeRanking() {
         const { data: teams, error } = await db
             .from('teams')
-            .select('id, name, tag, pts, wins, losses')
+            .select('id, name, tag, avatar_url, pts, wins, losses')
             .order('pts', { ascending: false })
             .order('wins', { ascending: false })
             .limit(10);
@@ -415,7 +414,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 createCell(String(index + 1).padStart(2, '0'), 'rank-position')
             );
 
-            row.appendChild(createCell(team.name, 'rank-team'));
+            row.appendChild(createRankingTeamCell(team));
             row.appendChild(createCell(String(team.pts), 'rank-points'));
             row.appendChild(createCell(String(team.wins)));
             row.appendChild(createCell(String(team.losses)));
@@ -497,6 +496,64 @@ document.addEventListener('DOMContentLoaded', async () => {
         placeholder.textContent = team.name.charAt(0).toUpperCase();
 
         return placeholder;
+    }
+
+    // =====================================
+    // HOME RANKING TEAM AVATAR
+    // =====================================
+
+    function createRankingTeamCell(team) {
+        const cell = document.createElement('td');
+        cell.className = 'rank-team';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'rank-team-info';
+        wrapper.style.display = 'flex';
+        wrapper.style.alignItems = 'center';
+        wrapper.style.gap = '12px';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'rank-team-avatar';
+        avatar.style.width = '38px';
+        avatar.style.height = '38px';
+        avatar.style.minWidth = '38px';
+        avatar.style.borderRadius = '8px';
+        avatar.style.overflow = 'hidden';
+        avatar.style.display = 'flex';
+        avatar.style.alignItems = 'center';
+        avatar.style.justifyContent = 'center';
+        avatar.style.background = '#292929';
+        avatar.style.color = '#f5d000';
+        avatar.style.fontWeight = '700';
+        avatar.style.fontSize = '15px';
+
+        const firstLetter = (team.name || '?').trim().charAt(0).toUpperCase();
+
+        if (team.avatar_url) {
+            const image = document.createElement('img');
+            image.src = team.avatar_url;
+            image.alt = `Аватар команды ${team.name}`;
+            image.loading = 'lazy';
+            image.style.width = '100%';
+            image.style.height = '100%';
+            image.style.objectFit = 'cover';
+
+            image.onerror = () => {
+                avatar.textContent = firstLetter;
+            };
+
+            avatar.appendChild(image);
+        } else {
+            avatar.textContent = firstLetter;
+        }
+
+        const name = document.createElement('span');
+        name.textContent = team.name || 'Без названия';
+
+        wrapper.append(avatar, name);
+        cell.appendChild(wrapper);
+
+        return cell;
     }
 
     // =====================================
